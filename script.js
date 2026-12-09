@@ -3,10 +3,8 @@
 // =====================================================
 const CONFIG = {
   name: "Luki",
-  codes: [
-    { amount: 10, code: "AAAAA-BBBBB-CCCCC" }, // ide a 10 €-s kód
-    { amount: 5,  code: "DDDDD-EEEEE-FFFFF" }, // ide az 5 €-s kód
-  ],
+  amounts: [10, 5],                        // a Steamen küldött ajándékkártyák
+  secret: "Nézd meg a Steamet! 🔔",         // ez jelenik meg a kaparós mező alatt
   message: "Boldog ünnepeket, Luki! 🎄 Ebből jut pár jó játékra, a sört meg majd élőben pótoljuk. 🍻",
 };
 // =====================================================
@@ -291,9 +289,9 @@ async function openEnvelope() {
 // ---------- 5. Az igazi ajándék ----------
 function showReveal() {
   stage = "reveal";
-  const total = CONFIG.codes.reduce((s, c) => s + c.amount, 0);
+  const total = CONFIG.amounts.reduce((s, a) => s + a, 0);
   $("total").textContent = total;
-  $("breakdown").textContent = CONFIG.codes.map((c) => c.amount + " €").join(" + ");
+  $("breakdown").textContent = CONFIG.amounts.map((a) => a + " €").join(" + ");
   $("forName").textContent = `Neked, ${CONFIG.name} 💙`;
   $("message").textContent = CONFIG.message;
   buildCodes();
@@ -309,38 +307,24 @@ function showReveal() {
 
 function buildCodes() {
   const wrap = $("codes");
-  wrap.innerHTML = "";
-  CONFIG.codes.forEach(({ amount, code }) => {
-    const item = document.createElement("div");
-    item.className = "code-item";
-    item.innerHTML = `
-      <div class="code-head">
-        <span class="code-amount"></span>
-        <button class="copy-btn" disabled>Másolás</button>
-      </div>
-      <div class="scratch">
-        <span class="code"></span>
-        <canvas></canvas>
-      </div>`;
-    item.querySelector(".code-amount").textContent = amount + " €";
-    item.querySelector(".code").textContent = code;
-    wrap.appendChild(item);
+  wrap.innerHTML = `
+    <div class="code-item">
+      <div class="code-head"><span class="code-amount">🤫 Még egy titok…</span></div>
+      <div class="scratch"><span class="code secret"></span><canvas></canvas></div>
+    </div>`;
+  const item = wrap.querySelector(".code-item");
+  item.querySelector(".code").textContent = CONFIG.secret;
 
-    const btn = item.querySelector(".copy-btn");
-    btn.addEventListener("click", () => copy(code, btn));
-
-    // a vásznat akkor rajzoljuk, amikor már látszik és van mérete
-    requestAnimationFrame(() =>
-      setupScratch(item.querySelector(".scratch"), () => {
-        item.classList.add("revealed");
-        btn.disabled = false;
-        sfx.ding();
-        vibrate(60);
-        const r = item.getBoundingClientRect();
-        burst({ count: 40, x: r.left + r.width / 2, y: r.top + r.height / 2, power: 8 });
-      })
-    );
-  });
+  // a vásznat akkor rajzoljuk, amikor már látszik és van mérete
+  requestAnimationFrame(() =>
+    setupScratch(item.querySelector(".scratch"), () => {
+      item.classList.add("revealed");
+      sfx.ding();
+      vibrate(60);
+      const r = item.getBoundingClientRect();
+      burst({ count: 60, x: r.left + r.width / 2, y: r.top + r.height / 2, power: 10 });
+    })
+  );
 }
 
 function setupScratch(box, onDone) {
@@ -418,22 +402,6 @@ function setupScratch(box, onDone) {
   const end = () => { drawing = false; check(); };
   canvas.addEventListener("pointerup", end);
   canvas.addEventListener("pointercancel", end);
-}
-
-async function copy(text, btn) {
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand("copy");
-    ta.remove();
-  }
-  btn.textContent = "Másolva ✓";
-  sfx.tick();
-  setTimeout(() => (btn.textContent = "Másolás"), 2000);
 }
 
 $("replayBtn").addEventListener("click", () => location.reload());

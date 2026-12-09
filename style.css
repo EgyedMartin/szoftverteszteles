@@ -663,7 +663,7 @@ button { font-family: inherit; }
 
 .scratch {
   position: relative;
-  height: 54px;
+  height: 64px;
   border-radius: 10px;
   background: rgba(0, 0, 0, 0.4);
   display: grid;
@@ -676,6 +676,12 @@ button { font-family: inherit; }
   font-size: clamp(0.9rem, 4.4vw, 1.1rem);
   letter-spacing: 1.5px;
   font-weight: 700;
+}
+
+.scratch .code.secret {
+  font-family: inherit;
+  letter-spacing: 0;
+  font-size: 1.15rem;
 }
 
 .scratch canvas {
