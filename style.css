@@ -68,6 +68,45 @@ button { font-family: inherit; }
 
 .titles.hidden { opacity: 0; }
 
+.avatar {
+  align-self: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #f7dc6f;
+  box-shadow: 0 0 0 4px rgba(247, 220, 111, 0.25), 0 8px 20px rgba(0, 0, 0, 0.4);
+  margin-bottom: 6px;
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+.avatar.wiggle { animation: wiggle 0.5s; }
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50%      { transform: translateY(-4px) rotate(3deg); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0) scale(1); }
+  25% { transform: rotate(-14deg) scale(1.12); }
+  75% { transform: rotate(14deg) scale(1.12); }
+}
+
+.for {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--steam-accent);
+}
+
 .title {
   font-size: clamp(1.6rem, 7vw, 2.4rem);
   font-weight: 700;
@@ -572,6 +611,10 @@ button { font-family: inherit; }
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+}
+
+.front-bottom {
+  align-items: center;
 }
 
 .brand {

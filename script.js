@@ -36,6 +36,12 @@ function say(t, s = "") {
   title.classList.remove("pop");
   void title.offsetWidth;
   title.classList.add("pop");
+  const av = document.getElementById("avatar");
+  if (av) {
+    av.classList.remove("wiggle");
+    void av.offsetWidth;
+    av.classList.add("wiggle");
+  }
 }
 
 // ---------- Hangok (Web Audio, nincs szükség hangfájlra) ----------
@@ -210,6 +216,10 @@ seal.addEventListener("click", () => {
 
   if (taps < NEED) subtitle.textContent = `Még ${NEED - taps}… 💪`;
   else openEnvelope();
+});
+
+document.getElementById("avatar")?.addEventListener("animationend", (e) => {
+  if (e.animationName === "wiggle") e.target.classList.remove("wiggle");
 });
 
 envelope.addEventListener("animationend", (e) => {
