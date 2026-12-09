@@ -28,32 +28,24 @@
           <span class="q">?</span>
         </div>
 
-        <!-- kamu ajándék: egy üveg sör -->
+        <!-- kamu ajándék: egy üveg Kőbányai -->
         <div class="bottle" id="bottle">
-          <svg viewBox="0 0 60 200" aria-hidden="true">
+          <img src="img/kobanyai.png" alt="Kőbányai" draggable="false">
+          <div class="mouth"></div>
+          <svg class="cap" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
             <defs>
-              <linearGradient id="glass" x1="0" x2="1">
-                <stop offset="0" stop-color="#3b1d07"/>
-                <stop offset=".45" stop-color="#7a3e10"/>
-                <stop offset="1" stop-color="#2e1605"/>
+              <linearGradient id="capGold" x1="0" x2="1">
+                <stop offset="0" stop-color="#8a6d12"/>
+                <stop offset=".35" stop-color="#f6e08a"/>
+                <stop offset=".6" stop-color="#d4a92a"/>
+                <stop offset="1" stop-color="#7a5e0e"/>
               </linearGradient>
             </defs>
-            <g class="foam">
-              <circle cx="30" cy="6" r="5"/>
-              <circle cx="24" cy="2" r="4"/>
-              <circle cx="36" cy="1" r="4.5"/>
-              <circle cx="30" cy="-5" r="4"/>
-            </g>
-            <path d="M24 8 h12 v4 h-1 v38 c0 14 19 22 19 40 v100 q0 6 -6 6 h-36 q-6 0 -6 -6 v-100 c0 -18 19 -26 19 -40 v-38 h-1 z" fill="url(#glass)"/>
-            <rect x="25" y="58" width="10" height="14" rx="1" fill="#c0392b"/>
-            <rect x="8" y="108" width="44" height="54" fill="#f4ecd8"/>
-            <rect x="8" y="112" width="44" height="7" fill="#c0392b"/>
-            <rect x="8" y="151" width="44" height="7" fill="#c0392b"/>
-            <text x="30" y="133" text-anchor="middle" font-size="6.6" font-weight="900" fill="#2b2b2b" font-family="Arial, sans-serif">KŐBÁNYAI</text>
-            <text x="30" y="143" text-anchor="middle" font-size="5" fill="#6b5a40" font-family="Arial, sans-serif">világos sör</text>
-            <rect x="12" y="92" width="4" height="94" rx="2" fill="#fff" opacity=".22"/>
-            <rect class="cap" x="22.5" y="3" width="15" height="7" rx="1.5" fill="#d4a017"/>
+            <path d="M4 14 Q50 2 96 14 L98 30 L92 38 L86 31 L80 38 L74 31 L68 38 L62 31 L56 38 L50 31 L44 38 L38 31 L32 38 L26 31 L20 38 L14 31 L8 38 L2 30 Z" fill="url(#capGold)"/>
+            <ellipse cx="50" cy="12" rx="44" ry="7" fill="#f3d36b"/>
+            <ellipse cx="40" cy="10" rx="18" ry="2.5" fill="#fff6c8" opacity=".7"/>
           </svg>
+          <div class="foam"><i></i><i></i><i></i><i></i><i></i></div>
         </div>
 
         <div class="env-front"></div>

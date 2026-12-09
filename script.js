@@ -242,6 +242,27 @@ function spawnShards() {
   }
 }
 
+// sörhab-fröccs az üveg szájából
+function spray() {
+  const e = envelope.getBoundingClientRect();
+  const m = bottle.querySelector(".mouth").getBoundingClientRect();
+  const x = m.left + m.width / 2 - e.left - 3;
+  const y = m.top - e.top - 3;
+  for (let i = 0; i < 22; i++) {
+    const d = document.createElement("div");
+    d.className = "spray";
+    const a = -Math.PI / 2 + (Math.random() - 0.5) * 1.6;
+    const dist = 40 + Math.random() * 90;
+    d.style.left = x + "px";
+    d.style.top = y + "px";
+    d.style.setProperty("--dx", Math.cos(a) * dist + "px");
+    d.style.setProperty("--dy", Math.sin(a) * dist + "px");
+    d.style.animationDelay = Math.random() * 0.25 + "s";
+    envelope.appendChild(d);
+    setTimeout(() => d.remove(), 1300);
+  }
+}
+
 // ---------- 4. A nagy műsor ----------
 async function openEnvelope() {
   stage = "opening";
@@ -261,9 +282,17 @@ async function openEnvelope() {
   say("TADAAA! 🎉", "Egy hideg Kőbányai, csak neked!");
   burst({ count: 60, y: innerHeight * 0.3, power: 10 });
 
-  await sleep(1300);
+  await sleep(1500);
+  bottle.classList.add("tappable");
+  subtitle.textContent = "Koppints rá, és nyisd ki! 👆🍺";
+  const nudge = setTimeout(() => say("Na, mire vársz? 😄", "Koppints az üvegre! 👆"), 7000);
+  await new Promise((res) => bottle.addEventListener("click", res, { once: true }));
+  clearTimeout(nudge);
+
+  bottle.classList.remove("tappable");
   bottle.classList.add("opened");
   sfx.beer();
+  spray();
   vibrate([20, 30, 200]);
   say("Psssszt… 🍺", "Egészségedre, Luki!");
 

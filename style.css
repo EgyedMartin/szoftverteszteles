@@ -328,21 +328,24 @@ button { font-family: inherit; }
   position: absolute;
   left: 50%;
   bottom: 4%;
-  width: 28%;
   height: 92%;
+  aspect-ratio: 208 / 765;
   z-index: 2;
   transform: translateX(-50%);
   transition: transform 0.9s cubic-bezier(0.3, 1.3, 0.5, 1);
 }
 
-.bottle svg {
+.bottle img {
+  display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
 }
 
 .bottle.out { transform: translateX(-50%) translateY(-78%); }
+
+.bottle.tappable { cursor: pointer; }
 
 .bottle.cheers { animation: cheers 0.9s ease-in-out 2; }
 
@@ -357,36 +360,98 @@ button { font-family: inherit; }
   transition: transform 0.9s cubic-bezier(0.5, 0, 0.75, 0);
 }
 
-.bottle .cap {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.4, 1), opacity 0.7s 0.3s;
+/* nyitott üvegszáj (a kupak alatt) */
+.mouth {
+  position: absolute;
+  top: -0.6%;
+  left: 31%;
+  width: 40%;
+  height: 1.6%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #120802 45%, #5a3410 75%, #8a5a20);
+}
+
+/* koronazár */
+.cap {
+  position: absolute;
+  top: -4.2%;
+  left: 26%;
+  width: 50%;
+  height: 5%;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
+  transition: transform 0.8s cubic-bezier(0.15, 0.9, 0.35, 1), opacity 0.4s 0.5s;
+}
+
+.bottle.tappable .cap {
+  animation: cap-jiggle 1s ease-in-out infinite;
+}
+
+@keyframes cap-jiggle {
+  0%, 60%, 100% { transform: rotate(0); filter: drop-shadow(0 0 0 rgba(247, 220, 111, 0)); }
+  70% { transform: translateY(-2px) rotate(-8deg); filter: drop-shadow(0 0 6px rgba(247, 220, 111, 0.9)); }
+  80% { transform: translateY(-2px) rotate(8deg);  filter: drop-shadow(0 0 6px rgba(247, 220, 111, 0.9)); }
+  90% { transform: rotate(0); }
 }
 
 .bottle.opened .cap {
-  transform: translate(60px, -90px) rotate(320deg);
+  animation: none;
+  transform: translate(90px, -140px) rotate(600deg);
   opacity: 0;
 }
 
-.bottle .foam circle {
-  fill: #fffaf0;
+/* hab */
+.foam {
+  position: absolute;
+  top: -4%;
+  left: 20%;
+  width: 62%;
+  height: 6%;
+  pointer-events: none;
+}
+
+.foam i {
+  position: absolute;
+  bottom: 0;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff, #f5ecd6);
   opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center bottom;
 }
 
-.bottle.opened .foam circle {
-  animation: foam 1.6s ease-out forwards;
-}
+.foam i:nth-child(1) { left: 0%;  }
+.foam i:nth-child(2) { left: 22%; }
+.foam i:nth-child(3) { left: 44%; }
+.foam i:nth-child(4) { left: 66%; }
+.foam i:nth-child(5) { left: 30%; }
 
-.bottle.opened .foam circle:nth-child(2) { animation-delay: 0.1s; }
-.bottle.opened .foam circle:nth-child(3) { animation-delay: 0.2s; }
-.bottle.opened .foam circle:nth-child(4) { animation-delay: 0.3s; }
+.bottle.opened .foam i { animation: foam 1.8s ease-out forwards; }
+.bottle.opened .foam i:nth-child(2) { animation-delay: 0.08s; }
+.bottle.opened .foam i:nth-child(3) { animation-delay: 0.16s; }
+.bottle.opened .foam i:nth-child(4) { animation-delay: 0.24s; }
+.bottle.opened .foam i:nth-child(5) { animation-delay: 0.32s; --up: -60%; }
 
 @keyframes foam {
-  0%   { opacity: 0; transform: translateY(8px) scale(0.3); }
-  30%  { opacity: 1; transform: translateY(-4px) scale(1.2); }
-  100% { opacity: 0.9; transform: translateY(-2px) scale(1); }
+  0%   { opacity: 0; transform: translateY(60%) scale(0.2); }
+  30%  { opacity: 1; transform: translateY(var(--up, -20%)) scale(1.25); }
+  100% { opacity: 0.95; transform: translateY(var(--up, -10%)) scale(1); }
+}
+
+/* kifröccsenő cseppek */
+.spray {
+  position: absolute;
+  z-index: 6;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff8e1;
+  box-shadow: 0 0 4px rgba(255, 200, 80, 0.8);
+  animation: spray 0.9s ease-out forwards;
+}
+
+@keyframes spray {
+  to { transform: translate(var(--dx), var(--dy)) scale(0.4); opacity: 0; }
 }
 
 /* ---------- Gomb ---------- */
