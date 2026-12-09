@@ -2,44 +2,127 @@
 <html lang="hu">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#12161f">
   <title>Ajándék neked! 🎁</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <button class="sound-btn" id="soundBtn" aria-label="Hang be/ki">🔊</button>
   <canvas id="confetti"></canvas>
 
-  <main class="scene">
-    <h1 class="title" id="title">Valami vár rád… ✨</h1>
+  <!-- 1. Boríték jelenet -->
+  <main class="scene" id="scene">
+    <div class="titles">
+      <h1 class="title" id="title">Szia! 👋</h1>
+      <p class="subtitle" id="subtitle">Valami vár rád… ✨</p>
+    </div>
 
-    <div class="envelope-wrap">
+    <div class="envelope-wrap" id="envWrap">
       <div class="envelope" id="envelope">
         <div class="env-back"></div>
 
-        <!-- Az ajándékkártya -->
-        <div class="card" id="card">
-          <div class="card-glow"></div>
-          <div class="card-top">
-            <span class="brand">STEAM</span>
-            <span class="label">Digitális ajándékkártya</span>
-          </div>
-          <div class="amount"><span id="amount">15</span><small>€</small></div>
-          <div class="code-box">
-            <span class="code" id="code">XXXXX-XXXXX-XXXXX</span>
-            <button class="copy-btn" id="copyBtn" title="Kód másolása">Másolás</button>
-          </div>
-          <p class="hint" id="hint">Kattints a kódra a felfedéshez</p>
+        <!-- az igazi kártya hátoldala (a borítékban) -->
+        <div class="inner-card real" id="realCard">
+          <span class="q">?</span>
+        </div>
+
+        <!-- kamu ajándék: egy üveg sör -->
+        <div class="bottle" id="bottle">
+          <svg viewBox="0 0 60 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="glass" x1="0" x2="1">
+                <stop offset="0" stop-color="#3b1d07"/>
+                <stop offset=".45" stop-color="#7a3e10"/>
+                <stop offset="1" stop-color="#2e1605"/>
+              </linearGradient>
+            </defs>
+            <g class="foam">
+              <circle cx="30" cy="6" r="5"/>
+              <circle cx="24" cy="2" r="4"/>
+              <circle cx="36" cy="1" r="4.5"/>
+              <circle cx="30" cy="-5" r="4"/>
+            </g>
+            <path d="M24 8 h12 v4 h-1 v38 c0 14 19 22 19 40 v100 q0 6 -6 6 h-36 q-6 0 -6 -6 v-100 c0 -18 19 -26 19 -40 v-38 h-1 z" fill="url(#glass)"/>
+            <rect x="25" y="58" width="10" height="14" rx="1" fill="#c0392b"/>
+            <rect x="8" y="108" width="44" height="54" fill="#f4ecd8"/>
+            <rect x="8" y="112" width="44" height="7" fill="#c0392b"/>
+            <rect x="8" y="151" width="44" height="7" fill="#c0392b"/>
+            <text x="30" y="133" text-anchor="middle" font-size="6.6" font-weight="900" fill="#2b2b2b" font-family="Arial, sans-serif">KŐBÁNYAI</text>
+            <text x="30" y="143" text-anchor="middle" font-size="5" fill="#6b5a40" font-family="Arial, sans-serif">világos sör</text>
+            <rect x="12" y="92" width="4" height="94" rx="2" fill="#fff" opacity=".22"/>
+            <rect class="cap" x="22.5" y="3" width="15" height="7" rx="1.5" fill="#d4a017"/>
+          </svg>
         </div>
 
         <div class="env-front"></div>
-        <div class="env-flap" id="flap"></div>
-        <div class="seal" id="seal">❤</div>
+        <div class="env-flap"></div>
+
+        <button class="seal" id="seal" aria-label="Pecsét">
+          <span class="seal-icon">❤</span>
+          <svg class="cracks" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M50 50 L34 30 L28 12" />
+            <path d="M50 50 L72 36 L90 30" />
+            <path d="M50 50 L64 74 L70 92" />
+            <path d="M50 50 L28 64 L10 70" />
+            <path d="M50 50 L48 26 L56 6 M50 50 L80 60" />
+          </svg>
+        </button>
       </div>
     </div>
 
-    <p class="message" id="message">Boldog ünnepeket! Remélem, találsz vele valami jó játékot. 🎮</p>
     <button class="open-btn" id="openBtn">Nyisd ki! 🎁</button>
   </main>
+
+  <!-- 2. "Megérdemled?" ablak -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <div class="modal-emoji">🤔</div>
+      <h2 id="modalTitle">Biztos vagy benne, hogy megérdemled?</h2>
+      <div class="modal-actions">
+        <button class="yes-btn" id="yesBtn">Igen! 😇</button>
+        <button class="no-btn" id="noBtn">Hát… nem igazán</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Az igazi ajándék -->
+  <section class="reveal" id="reveal">
+    <div class="reveal-inner">
+      <h2 class="reveal-title fade" style="--d:.2s">Ez az igazi! 🎉</h2>
+
+      <div class="card-stage" id="cardStage">
+        <div class="tilt" id="tilt">
+          <div class="card3d">
+            <div class="face front">
+              <div class="holo idle" id="holo"></div>
+              <div class="front-top">
+                <span class="brand">STEAM</span>
+                <span class="label">Ajándékkártya</span>
+              </div>
+              <div class="amount"><span id="total">15</span><small>€</small></div>
+              <div class="front-bottom">
+                <span id="forName">Neked 💙</span>
+                <span id="breakdown">10 € + 5 €</span>
+              </div>
+            </div>
+            <div class="face back"><span>🎁</span></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="tilt-hint fade" style="--d:1.4s">Döntsd meg a telefont ✨</p>
+
+      <div class="codes fade" id="codes" style="--d:1.6s"></div>
+
+      <div class="final fade" style="--d:1.8s">
+        <p class="message" id="message"></p>
+        <a class="redeem-btn" href="https://store.steampowered.com/account/redeemwalletcode" target="_blank" rel="noopener">Beváltás a Steamen ↗</a>
+        <p class="howto">Koppints a gombra, jelentkezz be, és illeszd be egymás után a kódokat.</p>
+        <button class="replay-btn" id="replayBtn">↺ Még egyszer</button>
+      </div>
+    </div>
+  </section>
 
   <script src="script.js"></script>
 </body>
