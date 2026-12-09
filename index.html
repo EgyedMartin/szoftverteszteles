@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajándék neked! 🎁</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <main class="scene">
+    <h1 class="title" id="title">Valami vár rád… ✨</h1>
+
+    <div class="envelope-wrap">
+      <div class="envelope" id="envelope">
+        <div class="env-back"></div>
+
+        <!-- Az ajándékkártya -->
+        <div class="card" id="card">
+          <div class="card-glow"></div>
+          <div class="card-top">
+            <span class="brand">STEAM</span>
+            <span class="label">Digitális ajándékkártya</span>
+          </div>
+          <div class="amount"><span id="amount">15</span><small>€</small></div>
+          <div class="code-box">
+            <span class="code" id="code">XXXXX-XXXXX-XXXXX</span>
+            <button class="copy-btn" id="copyBtn" title="Kód másolása">Másolás</button>
+          </div>
+          <p class="hint" id="hint">Kattints a kódra a felfedéshez</p>
+        </div>
+
+        <div class="env-front"></div>
+        <div class="env-flap" id="flap"></div>
+        <div class="seal" id="seal">❤</div>
+      </div>
+    </div>
+
+    <p class="message" id="message">Boldog ünnepeket! Remélem, találsz vele valami jó játékot. 🎮</p>
+    <button class="open-btn" id="openBtn">Nyisd ki! 🎁</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

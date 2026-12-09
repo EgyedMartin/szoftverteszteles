@@ -1,0 +1,322 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --env: #c0392b;
+  --env-dark: #a93226;
+  --env-light: #d64535;
+  --steam-dark: #171a21;
+  --steam-blue: #1b2838;
+  --steam-accent: #66c0f4;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at 50% 30%, #2a3550 0%, #12161f 70%);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.scene {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 24px;
+}
+
+.title {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-align: center;
+  transition: opacity 0.4s;
+}
+
+/* ---------- Boríték ---------- */
+.envelope-wrap {
+  width: 400px;
+  height: 260px;
+  margin-top: 150px; /* hely a kicsúszó kártyának */
+  transition: transform 0.6s;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1200px;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.45));
+  animation: float 3s ease-in-out infinite;
+}
+
+.envelope.open { animation: none; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50%      { transform: translateY(-10px) rotate(1deg); }
+}
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  background: var(--env-dark);
+  border-radius: 8px;
+  z-index: 1;
+}
+
+.env-front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(160deg, var(--env-light), var(--env));
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+}
+
+/* vékony díszcsík a boríték alján */
+.env-front::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 18px;
+  height: 6px;
+  background: repeating-linear-gradient(45deg, #f5d76e 0 10px, transparent 10px 20px);
+  opacity: 0.6;
+}
+
+.env-flap {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 58%;
+  z-index: 4;
+  background: linear-gradient(180deg, #e04b3a, var(--env-dark));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.7s ease-in-out, z-index 0s 0.35s;
+}
+
+.envelope.open .env-flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.seal {
+  position: absolute;
+  top: 58%;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 50%;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  color: #7a1c12;
+  background: radial-gradient(circle at 35% 35%, #f7dc6f, #d4a017 70%, #b7950b);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 -3px 6px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.4s, opacity 0.4s;
+}
+
+.seal:hover { transform: scale(1.08); }
+
+.envelope.open .seal {
+  transform: scale(0) rotate(90deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Kártya ---------- */
+.card {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 12px;
+  height: 220px;
+  z-index: 2;
+  padding: 20px 22px;
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(102, 192, 244, 0.35), transparent 45%),
+    linear-gradient(135deg, var(--steam-dark) 0%, var(--steam-blue) 55%, #2a475e 100%);
+  border: 1px solid rgba(102, 192, 244, 0.35);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.envelope.open .card {
+  animation: pull-out 1.6s 0.6s cubic-bezier(0.5, 0, 0.3, 1) forwards;
+}
+
+@keyframes pull-out {
+  0%   { transform: translateY(0);                z-index: 2; }
+  55%  { transform: translateY(-230px);           z-index: 2; }
+  56%  { transform: translateY(-230px);           z-index: 6; }
+  100% { transform: translateY(-170px) scale(1.18); z-index: 6; }
+}
+
+.card-glow {
+  position: absolute;
+  inset: -50%;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.18) 50%, transparent 60%);
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+.envelope.open .card-glow {
+  animation: shine 1.4s 2.3s ease-out;
+}
+
+@keyframes shine {
+  to { transform: translateX(100%); }
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: 4px;
+  color: #c7d5e0;
+}
+
+.label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--steam-accent);
+}
+
+.amount {
+  font-size: 3.6rem;
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(180deg, #ffffff, var(--steam-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.amount small {
+  font-size: 2rem;
+  margin-left: 4px;
+}
+
+.code-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px dashed rgba(102, 192, 244, 0.5);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.code {
+  flex: 1;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 1rem;
+  letter-spacing: 1.5px;
+  color: #fff;
+  filter: blur(6px);
+  cursor: pointer;
+  user-select: none;
+  transition: filter 0.5s;
+}
+
+.code.revealed {
+  filter: none;
+  user-select: all;
+}
+
+.copy-btn {
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(90deg, #47bfff, #1a44c2);
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.copy-btn:hover { filter: brightness(1.15); }
+
+.hint {
+  font-size: 0.65rem;
+  color: #8f98a0;
+  text-align: center;
+  margin-top: -8px;
+}
+
+/* ---------- Gomb + üzenet ---------- */
+.open-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 36px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(90deg, #e74c3c, #c0392b);
+  box-shadow: 0 8px 20px rgba(192, 57, 43, 0.45);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.4s;
+}
+
+.open-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(192, 57, 43, 0.6);
+}
+
+.open-btn.hidden,
+.title.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.message {
+  max-width: 420px;
+  text-align: center;
+  font-size: 1.05rem;
+  color: #dfe6ee;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.8s 2.2s, transform 0.8s 2.2s;
+  order: 3;
+}
+
+.message.show {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Mobil ---------- */
+@media (max-width: 480px) {
+  .envelope-wrap {
+    transform: scale(0.8);
+    margin-top: 120px;
+  }
+}
+
+@media (max-width: 380px) {
+  .envelope-wrap { transform: scale(0.7); }
+}
